@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Multi-Mode Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card" id="card-std">
+    <div class="modes">
+      <button class="mode-btn active" data-target="standard">Standard</button>
+      <button class="mode-btn" data-target="scientific">Scientific</button>
+      <button class="mode-btn" data-target="programmer">Programmer</button>
+      <button class="mode-btn" data-target="date">Date</button>
+    </div>
+
+    <!-- Standard -->
+    <section class="panel" id="standard">
+      <div class="colored-panel">
+        <div class="display" id="display-std">0</div>
+        <div class="keys">
+          <button class="key" onclick="append('7','display-std')">7</button>
+          <button class="key" onclick="append('8','display-std')">8</button>
+          <button class="key" onclick="append('9','display-std')">9</button>
+          <button class="key op" onclick="append('/','display-std')">÷</button>
+
+          <button class="key" onclick="append('4','display-std')">4</button>
+          <button class="key" onclick="append('5','display-std')">5</button>
+          <button class="key" onclick="append('6','display-std')">6</button>
+          <button class="key op" onclick="append('*','display-std')">×</button>
+
+          <button class="key" onclick="append('1','display-std')">1</button>
+          <button class="key" onclick="append('2','display-std')">2</button>
+          <button class="key" onclick="append('3','display-std')">3</button>
+          <button class="key op" onclick="append('-','display-std')">−</button>
+
+          <button class="key" onclick="append('0','display-std')">0</button>
+          <button class="key" onclick="append('.','display-std')">.</button>
+          <button class="key op" onclick="calculate('display-std')">=</button>
+          <button class="key op" onclick="append('+','display-std')">+</button>
+
+          <button class="key wide aux" style="background:#c0392b" onclick="clearDisplay('display-std')">C</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scientific -->
+    <section class="panel" id="scientific" style="display:none;margin-top:12px">
+      <div class="colored-panel">
+        <div class="display" id="display-sci">0</div>
+        <div class="keys">
+          <!-- Numbers & basic ops -->
+          <button class="key" onclick="append('7','display-sci')">7</button>
+          <button class="key" onclick="append('8','display-sci')">8</button>
+          <button class="key" onclick="append('9','display-sci')">9</button>
+          <button class="key op" onclick="append('/','display-sci')">÷</button>
+
+          <button class="key" onclick="append('4','display-sci')">4</button>
+          <button class="key" onclick="append('5','display-sci')">5</button>
+          <button class="key" onclick="append('6','display-sci')">6</button>
+          <button class="key op" onclick="append('*','display-sci')">×</button>
+
+          <button class="key" onclick="append('1','display-sci')">1</button>
+          <button class="key" onclick="append('2','display-sci')">2</button>
+          <button class="key" onclick="append('3','display-sci')">3</button>
+          <button class="key op" onclick="append('-','display-sci')">−</button>
+
+          <button class="key" onclick="append('0','display-sci')">0</button>
+          <button class="key" onclick="append('.','display-sci')">.</button>
+          <button class="key op" onclick="calculate('display-sci')">=</button>
+          <button class="key op" onclick="append('+','display-sci')">+</button>
+
+          <!-- Scientific extras -->
+          <button class="key aux" onclick="append('Math.sin(Math.PI/180*','display-sci')">sin°</button>
+          <button class="key aux" onclick="append('Math.cos(Math.PI/180*','display-sci')">cos°</button>
+          <button class="key aux" onclick="append('Math.tan(Math.PI/180*','display-sci')">tan°</button>
+          <button class="key aux" onclick="append('Math.sqrt(','display-sci')">√</button>
+
+          <button class="key aux" onclick="append('Math.log10(','display-sci')">log₁₀</button>
+          <button class="key aux" onclick="append('Math.log(','display-sci')">ln</button>
+          <button class="key aux" onclick="append('Math.pow(','display-sci')">xʸ</button>
+          <button class="key aux" onclick="factorialBtn('display-sci')">n!</button>
+
+          <button class="key aux" onclick="append('Math.PI','display-sci')">π</button>
+          <button class="key aux" onclick="append('Math.E','display-sci')">e</button>
+          <button class="key aux" onclick="append('Math.exp(','display-sci')">exp</button>
+
+          <button class="key wide" style="background:#c0392b" onclick="clearDisplay('display-sci')">C</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programmer -->
+    <section class="panel" id="programmer" style="display:none;margin-top:12px">
+      <div class="colored-panel">
+        <div style="text-align:center;font-weight:800;margin-bottom:8px">Programmer</div>
+        <div class="prog-tabs" id="prog-main">
+          <button class="prog-tab" data-tab="conv">Conversions</button>
+          <button class="prog-tab" data-tab="bits">Bitwise</button>
+          <button class="prog-tab" data-tab="pmath">Math</button>
+        </div>
+
+        <!-- Conversions -->
+        <div class="prog-panel" id="tab-conv" style="display:none">
+          <input class="prog-input" id="conv-input" placeholder="Enter integer (decimal or 0b/0x/0o)" />
+          <div class="conv-grid">
+            <div>Bin<br><strong id="conv-bin">—</strong></div>
+            <div>Hex<br><strong id="conv-hex">—</strong></div>
+            <div>Oct<br><strong id="conv-oct">—</strong></div>
+            <div>Dec<br><strong id="conv-dec">—</strong></div>
+          </div>
+          <div class="prog-actions">
+            <button class="key wide" onclick="runConv()">Convert</button>
+            <button class="back-btn" onclick="progBack()">Back</button>
+          </div>
+        </div>
+
+        <!-- Bitwise -->
+        <div class="prog-panel" id="tab-bits" style="display:none">
+          <input class="prog-input" id="bits-a" placeholder="First integer" />
+          <input class="prog-input" id="bits-b" placeholder="Second integer" />
+          <div class="prog-grid">
+            <button class="key" onclick="runBit('AND')">AND</button>
+            <button class="key" onclick="runBit('OR')">OR</button>
+            <button class="key" onclick="runBit('XOR')">XOR</button>
+            <button class="key" onclick="runBit('NOT')">NOT</button>
+            <button class="key" onclick="runBit('LSH')"><<</button>
+            <button class="key" onclick="runBit('RSH')">>></button>
+          </div>
+          <div class="prog-actions">
+            <div class="result-box">Result<br><strong id="bits-res">—</strong></div>
+            <button class="back-btn" onclick="progBack()">Back</button>
+          </div>
+        </div>
+
+        <!-- Math -->
+        <div class="prog-panel" id="tab-pmath" style="display:none">
+          <input class="prog-input" id="pmath-input" placeholder="Enter integer" />
+          <div class="prog-grid">
+            <button class="key" onclick="runPMath('MOD')">MOD</button>
+            <button class="key" onclick="runPMath('PERC')">%</button>
+            <button class="key" onclick="runPMath('FACT')">n!</button>
+            <button class="key" onclick="runPMath('CEIL')">ceil</button>
+            <button class="key" onclick="runPMath('FLOOR')">floor</button>
+            <button class="key" onclick="runPMath('INV')">~</button>
+          </div>
+          <div class="prog-actions">
+            <div class="result-box">Result<br><strong id="pmath-res">—</strong></div>
+            <button class="back-btn" onclick="progBack()">Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date -->
+    <section class="panel" id="date" style="display:none;margin-top:12px">
+      <div class="colored-panel">
+        <div class="display" id="display-date">Select dates</div>
+        <input class="date-input" type="date" id="start-date" />
+        <input class="date-input" type="date" id="end-date" />
+        <div class="prog-actions">
+          <button class="key wide" onclick="calcDate()">Calculate</button>
+          <button class="key aux" style="background:#c0392b" onclick="clearDate()">Clear</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
